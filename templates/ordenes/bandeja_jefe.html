@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Bandeja Jefe{% endblock %}
+{% block content %}
+<h4 class="mb-3">Órdenes pendientes de aprobación definitiva</h4>
+<div class="card">
+  <table class="table mb-0">
+    <thead><tr><th>Consecutivo</th><th>Radicado</th><th>Proveedor</th><th>Coordinador</th><th>Total</th><th>Generada</th><th></th></tr></thead>
+    <tbody>
+      {% for orden in ordenes %}
+      <tr>
+        <td><span class="sello-consecutivo">{{ orden.consecutivo }}</span></td>
+        <td class="text-mono">{{ orden.cotizacion.radicado.numero }}</td>
+        <td>{{ orden.cotizacion.proveedor.nombre }}</td>
+        <td>{{ orden.encargado.get_full_name|default:orden.encargado.username }}</td>
+        <td>${{ orden.total|floatformat:0 }}</td>
+        <td class="text-muted small">{{ orden.fecha_generacion|date:"d/m/Y H:i" }}</td>
+        <td><a href="{% url 'ordenes:revisar_jefe' orden.pk %}" class="btn btn-sm btn-primary">Revisar</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="7" class="text-center text-muted py-4">No hay órdenes pendientes.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

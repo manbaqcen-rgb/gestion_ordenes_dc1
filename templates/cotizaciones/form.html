@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{% if cotizacion %}Editar cotización{% else %}Nueva cotización{% endif %}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">{% if cotizacion %}Editar cotización{% else %}Nueva cotización{% endif %}</h4>
+  <a href="{% url 'cotizaciones:mis_cotizaciones' %}" class="btn btn-sm btn-outline-secondary">Volver</a>
+</div>
+
+<form method="post">
+  {% csrf_token %}
+  {% if cotizacion %}<input type="hidden" name="cotizacion_id" value="{{ cotizacion.pk }}">{% endif %}
+
+  <div class="card mb-3">
+    <div class="card-header">Datos generales</div>
+    <div class="card-body row g-3">
+      <div class="col-md-6">
+        <label class="form-label small">Radicado</label>
+        {{ form.radicado }}
+        {{ form.radicado.errors }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label small">Tipo</label>
+        {{ form.tipo }}
+        {{ form.tipo.errors }}
+      </div>
+      <div class="col-12">
+        <label class="form-label small">Descripción</label>
+        {{ form.descripcion }}
+        {{ form.descripcion.errors }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label small">Diagnóstico</label>
+        {{ form.diagnostico }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label small">Observaciones</label>
+        {{ form.observaciones }}
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-header">Ítems de la cotización</div>
+    <div class="card-body">
+      {% include "cotizaciones/_items_formset.html" %}
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn-primary">Guardar como borrador</button>
+</form>
+{% endblock %}

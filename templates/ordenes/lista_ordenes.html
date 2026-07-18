@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Órdenes emitidas{% endblock %}
+{% block content %}
+<h4 class="mb-3">Órdenes emitidas</h4>
+<div class="card">
+  <table class="table mb-0">
+    <thead><tr><th>Consecutivo</th><th>Radicado</th><th>Proveedor</th><th>Zona</th><th>Total</th><th>Estado</th><th>Fecha</th><th></th></tr></thead>
+    <tbody>
+      {% for orden in ordenes %}
+      <tr>
+        <td><span class="sello-consecutivo">{{ orden.consecutivo }}</span></td>
+        <td class="text-mono">{{ orden.cotizacion.radicado.numero }}</td>
+        <td>{{ orden.cotizacion.proveedor.nombre }}</td>
+        <td>{{ orden.zona.nombre }}</td>
+        <td>${{ orden.total|floatformat:0 }}</td>
+        <td><span class="badge-estado st-{{ orden.estado|lower }}">{{ orden.get_estado_display }}</span></td>
+        <td class="text-muted small">{{ orden.fecha_generacion|date:"d/m/Y" }}</td>
+        <td><a href="{% url 'ordenes:pdf_orden' orden.pk %}" target="_blank" class="btn btn-sm btn-outline-secondary">PDF</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="8" class="text-center text-muted py-4">Aún no se han emitido órdenes.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

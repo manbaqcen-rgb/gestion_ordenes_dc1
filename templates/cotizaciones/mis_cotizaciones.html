@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Mis cotizaciones{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">Mis cotizaciones</h4>
+  <a href="{% url 'cotizaciones:crear' %}" class="btn btn-primary btn-sm">+ Nueva cotización</a>
+</div>
+
+<div class="card">
+  <table class="table mb-0">
+    <thead>
+      <tr>
+        <th>Radicado</th>
+        <th>Tipo</th>
+        <th>Descripción</th>
+        <th>Valor</th>
+        <th>Estado</th>
+        <th>Fecha</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for cot in cotizaciones %}
+      <tr style="cursor:pointer" onclick="window.location='{% url 'cotizaciones:detalle' cot.pk %}'">
+        <td class="text-mono">{{ cot.radicado.numero }}</td>
+        <td>{{ cot.get_tipo_display }}</td>
+        <td>{{ cot.descripcion|truncatechars:50 }}</td>
+        <td>${{ cot.valor_total|floatformat:0 }}</td>
+        <td><span class="badge-estado st-{{ cot.estado|lower }}">{{ cot.get_estado_display }}</span></td>
+        <td class="text-muted small">{{ cot.creado_en|date:"d/m/Y" }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6" class="text-center text-muted py-4">Aún no tienes cotizaciones. Crea la primera con el botón de arriba.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

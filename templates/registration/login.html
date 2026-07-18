@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Iniciar sesión{% endblock %}
+{% block content_public %}
+<div class="d-flex align-items-center justify-content-center" style="min-height:100vh; background:var(--ink);">
+  <div class="card p-4" style="width: 360px;">
+    <div class="text-mono fw-semibold mb-1" style="color:var(--ink);">SGO · MANTENIMIENTO</div>
+    <div class="text-muted small mb-4">Gestión de órdenes de servicio y cotizaciones</div>
+    <form method="post">
+      {% csrf_token %}
+      {% if form.errors %}
+        <div class="alert alert-danger py-2 small">Usuario o contraseña incorrectos.</div>
+      {% endif %}
+      <div class="mb-3">
+        <label class="form-label small">Usuario</label>
+        {{ form.username }}
+      </div>
+      <div class="mb-3">
+        <label class="form-label small">Contraseña</label>
+        {{ form.password }}
+      </div>
+      <input type="hidden" name="next" value="{{ next }}">
+      <button type="submit" class="btn btn-primary w-100">Ingresar</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Revisar cotización{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">Cotización #{{ cotizacion.pk }} · <span class="text-mono">{{ cotizacion.radicado.numero }}</span></h4>
+  <a href="{% url 'ordenes:bandeja_coordinador' %}" class="btn btn-sm btn-outline-secondary">Volver</a>
+</div>
+
+<form method="post" id="form-revision">
+  {% csrf_token %}
+  {{ items_formset.management_form }}
+
+  <div class="row g-3">
+    <div class="col-md-7">
+      <div class="card mb-3">
+        <div class="card-header">Detalle</div>
+        <div class="card-body">
+          <p><strong>Proveedor:</strong> {{ cotizacion.proveedor.nombre }} (NIT {{ cotizacion.proveedor.nit }})</p>
+          <p><strong>Zona (automática por Negocio):</strong> {{ zona.nombre }} — prefijo <span class="text-mono">{{ zona.prefijo }}</span></p>
+          <p><strong>Tipo:</strong> {{ cotizacion.get_tipo_display }}</p>
+          <p class="mb-0"><strong>Descripción:</strong> {{ cotizacion.descripcion }}</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Ítems · asigna la cuenta contable de cada uno</div>
+        <table class="table mb-0 align-middle">
+          <thead>
+            <tr>
+              <th>Descripción</th>
+              <th>Cant.</th>
+              <th>Unidad</th>
+              <th>V. Unit.</th>
+              <th>V. Total</th>
+              <th style="width:22%">Cuenta contable</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item_form in items_formset %}
+            <tr>
+              <td>{{ item_form.instance.descripcion }}</td>
+              <td>{{ item_form.instance.cantidad }}</td>
+              <td>{{ item_form.instance.unidad }}</td>
+              <td>${{ item_form.instance.valor_unitario|floatformat:0 }}</td>
+              <td>${{ item_form.instance.valor_total|floatformat:0 }}</td>
+              <td>
+                {{ item_form.id }}
+                {{ item_form.cuenta_contable }}
+                {{ item_form.cuenta_contable.errors }}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+          <tfoot><tr class="fw-semibold"><td colspan="4" class="text-end">Total</td><td colspan="2">${{ cotizacion.valor_total|floatformat:0 }}</td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+
+    <div class="col-md-5">
+      <div class="card mb-3">
+        <div class="card-header">Aprobar</div>
+        <div class="card-body">
+          <div class="mb-2">
+            <label class="form-label small">Cuenta contable general de la Orden</label>
+            {{ aprobar_form.cuenta_contable }}
+            <div class="form-text">Se guarda a nivel de la Orden. La cuenta de cada ítem (a la izquierda) se guarda por separado.</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small">Centro de costo</label>
+            {{ aprobar_form.centro_costo }}
+          </div>
+          <p class="text-muted small">Al aprobar se genera el consecutivo oficial de la zona <strong>{{ zona.prefijo }}</strong> y la Orden pasa directo a revisión del Jefe.</p>
+          <button type="submit" name="accion" value="aprobar" class="btn btn-primary w-100"
+                  onclick="return confirm('¿Aprobar esta cotización y generar la Orden de Servicio?');">
+            Aprobar y generar Orden
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Devolver al proveedor</div>
+        <div class="card-body">
+          {{ devolver_form.motivo }}
+          {{ devolver_form.motivo.errors }}
+          <button type="submit" name="accion" value="devolver" class="btn btn-outline-danger w-100 mt-2"
+                  onclick="return confirm('¿Devolver esta cotización? No se genera ningún consecutivo.');">
+            Devolver
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+{% endblock %}

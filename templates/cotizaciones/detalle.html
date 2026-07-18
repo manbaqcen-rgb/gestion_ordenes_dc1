@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Cotización #{{ cotizacion.pk }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-3">
+  <div>
+    <h4 class="mb-1">Cotización #{{ cotizacion.pk }} <span class="badge-estado st-{{ cotizacion.estado|lower }}">{{ cotizacion.get_estado_display }}</span></h4>
+    <div class="text-muted small">Radicado <span class="text-mono">{{ cotizacion.radicado.numero }}</span> · {{ cotizacion.proveedor.nombre }}</div>
+  </div>
+  <div class="d-flex gap-2">
+    {% if cotizacion.orden %}
+      <a href="{% url 'ordenes:pdf_orden' cotizacion.orden.pk %}" target="_blank" class="sello-consecutivo" style="text-decoration:none;">{{ cotizacion.orden.consecutivo }} · PDF</a>
+    {% endif %}
+    <a href="{% url 'cotizaciones:mis_cotizaciones' %}" class="btn btn-sm btn-outline-secondary">Volver</a>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-8">
+    <div class="card mb-3">
+      <div class="card-header">Detalle</div>
+      <div class="card-body">
+        <p><strong>Tipo:</strong> {{ cotizacion.get_tipo_display }}</p>
+        <p><strong>Descripción:</strong> {{ cotizacion.descripcion }}</p>
+        {% if cotizacion.diagnostico %}<p><strong>Diagnóstico:</strong> {{ cotizacion.diagnostico }}</p>{% endif %}
+        {% if cotizacion.observaciones %}<p class="mb-0"><strong>Observaciones:</strong> {{ cotizacion.observaciones|linebreaksbr }}</p>{% endif %}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">Ítems</div>
+      <table class="table mb-0">
+        <thead><tr><th>Descripción</th><th>Cuenta</th><th>Cant.</th><th>Unidad</th><th>V. Unit.</th><th>V. Total</th></tr></thead>
+        <tbody>
+          {% for item in cotizacion.items.all %}
+          <tr>
+            <td>{{ item.descripcion }}</td>
+            <td>{{ item.cuenta_contable|default:"-" }}</td>
+            <td>{{ item.cantidad }}</td>
+            <td>{{ item.unidad }}</td>
+            <td>${{ item.valor_unitario|floatformat:0 }}</td>
+            <td>${{ item.valor_total|floatformat:0 }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+        <tfoot>
+          <tr class="fw-semibold"><td colspan="5" class="text-end">Total</td><td>${{ cotizacion.valor_total|floatformat:0 }}</td></tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-header">Acciones</div>
+      <div class="card-body d-grid gap-2">
+        {% if cotizacion.estado == 'DEVUELTA' %}
+          <p class="text-danger small mb-2">Devuelta por el Coordinador. Revisa las observaciones, edita y vuelve a enviar.</p>
+        {% endif %}
+        {% if puede_editar %}
+          <a href="{% url 'cotizaciones:editar' cotizacion.pk %}" class="btn btn-outline-secondary btn-sm">Editar</a>
+          <form method="post" action="{% url 'cotizaciones:enviar' cotizacion.pk %}" onsubmit="return confirm('¿Enviar esta cotización al Coordinador? No podrás editarla después.');">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary btn-sm w-100">Enviar a Coordinador</button>
+          </form>
+        {% else %}
+          <p class="text-muted small mb-0">No hay acciones disponibles en este estado.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

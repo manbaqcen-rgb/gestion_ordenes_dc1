@@ -1,0 +1,19 @@
+# --- Base (ya en uso en este esqueleto) ---
+Django>=5.0,<6.1
+djangorestframework>=3.15
+django-htmx>=1.19
+python-decouple>=3.8
+reportlab>=4.2             # Generación del PDF institucional de la Orden (Python puro, sin libs de sistema)
+qrcode[pil]>=7.4             # Código QR del PDF institucional
+
+# --- Base de datos y despliegue ---
+psycopg2-binary>=2.9     # Conexión a Postgres (Supabase)
+dj-database-url>=2.3     # Parsear DATABASE_URL (Supabase) en settings.py
+whitenoise>=6.7          # Servir archivos estáticos en producción (Render)
+gunicorn>=22.0            # Servidor WSGI de producción (Render)
+
+# --- Próximas iteraciones (declaradas aquí para que el entorno
+# quede listo cuando se implementen; no se usan todavía) ---
+celery>=5.4
+redis>=5.0
+django-storages>=1.14    # Si los adjuntos se mueven a Supabase Storage / S3 (recomendado: el disco de Render es efímero)

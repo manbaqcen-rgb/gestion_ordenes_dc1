@@ -1,0 +1,43 @@
+<div id="items-container">
+  {{ formset.management_form }}
+  <table class="table table-sm align-middle">
+    <thead>
+      <tr>
+        <th style="width:40%">Descripción</th>
+        <th style="width:16%">Cantidad</th>
+        <th style="width:16%">Unidad</th>
+        <th style="width:20%">Valor unitario</th>
+        <th style="width:8%"></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item_form in formset %}
+      <tr>
+        <td>{{ item_form.descripcion }}{{ item_form.id }}</td>
+        <td>{{ item_form.cantidad }}</td>
+        <td>{{ item_form.unidad }}</td>
+        <td>{{ item_form.valor_unitario }}</td>
+        <td class="text-center">
+          {% if item_form.instance.pk %}
+            <div class="form-check">{{ item_form.DELETE }}</div>
+          {% endif %}
+        </td>
+      </tr>
+        {% for error in item_form.non_field_errors %}
+        <tr><td colspan="5" class="text-danger small">{{ error }}</td></tr>
+        {% endfor %}
+      {% endfor %}
+    </tbody>
+  </table>
+  {% if formset.non_form_errors %}
+    <div class="text-danger small mb-2">{{ formset.non_form_errors }}</div>
+  {% endif %}
+  <button type="button"
+          class="btn btn-sm btn-outline-secondary"
+          hx-post="{% url 'cotizaciones:agregar_fila_item' %}"
+          hx-include="closest form"
+          hx-target="#items-container"
+          hx-swap="outerHTML">
+    + Agregar ítem
+  </button>
+</div>

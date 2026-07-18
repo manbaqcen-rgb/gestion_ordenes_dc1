@@ -1,0 +1,143 @@
+/* =========================================================
+   Identidad visual — Sistema de Órdenes de Servicio
+   -----------------------------------------------------------
+   Concepto: consola de operaciones de mantenimiento industrial,
+   no un dashboard SaaS genérico. El navy + ámbar remite a
+   señalética de planta/seguridad industrial; el consecutivo de
+   cada Orden (C501, N488...) se trata tipográficamente como un
+   sello oficial (monoespaciado, con borde), porque es el
+   documento legal del sistema — ese es el elemento distintivo
+   que se repite en listados, detalle y PDF.
+   ========================================================= */
+
+:root {
+  --ink: #12233d;          /* navy profundo — texto principal, sidebar */
+  --ink-soft: #34506f;     /* navy medio — texto secundario */
+  --surface: #ffffff;
+  --canvas: #f4f6f8;       /* fondo general, gris azulado muy claro */
+  --line: #d9e0e7;
+  --amber: #e0982a;        /* acento cálido — acción primaria, "atención" */
+  --amber-deep: #b9761a;
+  --ok: #2f7a4f;
+  --warn: #b9761a;
+  --danger: #a3312a;
+  --font-ui: 'IBM Plex Sans', -apple-system, Segoe UI, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-ui);
+}
+
+/* ---- Sidebar de navegación ---- */
+.app-sidebar {
+  background: var(--ink);
+  color: #dfe7ef;
+  min-height: 100vh;
+}
+.app-sidebar .brand {
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+  font-size: 0.95rem;
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+.app-sidebar .nav-link {
+  color: #b7c4d1;
+  border-radius: 4px;
+  font-size: 0.92rem;
+}
+.app-sidebar .nav-link.active,
+.app-sidebar .nav-link:hover {
+  background: rgba(224, 152, 42, 0.16);
+  color: #ffffff;
+}
+.app-sidebar .rol-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--amber);
+  border: 1px solid rgba(224,152,42,0.5);
+  border-radius: 3px;
+  padding: 1px 6px;
+  display: inline-block;
+}
+
+/* ---- Botón / acento primario ---- */
+.btn-primary {
+  background-color: var(--amber);
+  border-color: var(--amber-deep);
+  color: #1a1204;
+  font-weight: 600;
+}
+.btn-primary:hover, .btn-primary:focus {
+  background-color: var(--amber-deep);
+  border-color: var(--amber-deep);
+  color: #ffffff;
+}
+
+/* ---- Consecutivo: tratamiento de "sello oficial" ----
+   Se reutiliza en toda la app: bandeja del jefe, detalle de
+   orden, listados, y (a futuro) el PDF institucional. */
+.sello-consecutivo {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  padding: 2px 8px;
+  color: var(--ink);
+  background: #fff;
+  display: inline-block;
+}
+.sello-consecutivo.pendiente {
+  border-style: dashed;
+  border-color: var(--line);
+  color: #8a97a3;
+}
+
+/* ---- Estados (badges) ---- */
+.badge-estado {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.badge-estado.st-borrador { background:#e9ecef; color:#495057; }
+.badge-estado.st-enviada,
+.badge-estado.st-pendiente_coordinador,
+.badge-estado.st-pendiente_jefe { background:#fdecd2; color: var(--amber-deep); }
+.badge-estado.st-devuelta,
+.badge-estado.st-rechazada_jefe { background:#f6dcda; color: var(--danger); }
+.badge-estado.st-aprobada_coordinador,
+.badge-estado.st-aprobada,
+.badge-estado.st-finalizada { background:#dcede2; color: var(--ok); }
+.badge-estado.st-anulada { background:#e9ecef; color:#868e96; text-decoration: line-through; }
+
+/* ---- Tarjetas / superficie de contenido ---- */
+.card {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: none;
+}
+.card-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+  color: var(--ink);
+}
+.table > :not(caption) > * > * {
+  border-bottom-color: var(--line);
+}
+.table thead th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  border-bottom-width: 1px;
+}
+
+.text-mono { font-family: var(--font-mono); }

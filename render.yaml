@@ -1,0 +1,31 @@
+# Blueprint de Render (Infrastructure as Code).
+# En el dashboard de Render: New -> Blueprint -> selecciona este repo.
+#
+# env: python (runtime nativo, sin Docker): el PDF institucional ahora
+# se genera con ReportLab, que es Python puro y no necesita ninguna
+# librería de sistema adicional, así que no hace falta Docker.
+#
+# La base de datos NO se define aquí como recurso de Render, porque
+# la base de datos vive en Supabase. DATABASE_URL se configura como
+# variable de entorno manual (sync: false) con el connection string
+# que da Supabase.
+services:
+  - type: web
+    name: gestion-ordenes
+    env: python
+    plan: free
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn gestion_ordenes.wsgi:application"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: ".onrender.com"
+      - key: CSRF_TRUSTED_ORIGINS
+        value: "https://*.onrender.com"
+      - key: DATABASE_URL
+        sync: false   # pega aquí el connection string de Supabase (ver README)
